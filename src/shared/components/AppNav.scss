@@ -1,0 +1,115 @@
+.app-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.75rem;
+    height: 64px;
+    background: rgba(7, 11, 20, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(48, 54, 61, 0.6);
+
+    &__left {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    &__logo {
+        height: 52px;
+        width: auto;
+        object-fit: contain;
+        cursor: pointer;
+        transition: opacity 0.2s, transform 0.2s;
+        display: block;
+
+        &:hover {
+            opacity: 0.88;
+            transform: scale(1.03);
+        }
+    }
+
+    &__back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        background: rgba(139, 92, 246, 0.08);
+        border: 1px solid rgba(139, 92, 246, 0.25);
+        border-radius: 8px;
+        color: #a78bfa;
+        padding: 0.4rem 0.9rem;
+        font-size: 0.825rem;
+        font-weight: 600;
+        font-family: 'Inter', sans-serif;
+        cursor: pointer;
+        transition: background 0.18s, border-color 0.18s, color 0.18s;
+
+        &:hover {
+            background: rgba(139, 92, 246, 0.16);
+            border-color: rgba(139, 92, 246, 0.45);
+            color: #c4b5fd;
+        }
+    }
+
+    &__right {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+}
+
+/* ── Shared nav button styles used by pages ── */
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 1rem;
+    border-radius: 9px;
+    font-size: 0.825rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.18s;
+
+    &--primary {
+        background: linear-gradient(135deg, #8b5cf6, #6366f1);
+        color: #fff;
+        box-shadow: 0 3px 12px rgba(139, 92, 246, 0.35);
+        &:hover { transform: translateY(-1px); box-shadow: 0 5px 20px rgba(139, 92, 246, 0.5); }
+    }
+
+    &--ghost {
+        background: rgba(139, 92, 246, 0.08);
+        border: 1px solid rgba(139, 92, 246, 0.25) !important;
+        color: #a78bfa;
+        &:hover { background: rgba(139, 92, 246, 0.16); border-color: rgba(139, 92, 246, 0.45) !important; }
+    }
+
+    &--danger {
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.2) !important;
+        color: #ef4444;
+        &:hover { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4) !important; }
+    }
+
+    &--avatar {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #8b5cf6, #6366f1);
+        color: #fff;
+        font-size: 0.78rem;
+        letter-spacing: 0.03em;
+        justify-content: center;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        transition: box-shadow 0.2s, transform 0.15s;
+        &:hover { transform: scale(1.08); box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.4); }
+    }
+}

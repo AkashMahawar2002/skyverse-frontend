@@ -1,0 +1,348 @@
+@use 'sass:math';
+
+// ══════════════════════════════════════════════════════════════════════════════
+// LOADING SCREEN — 3D Orbital Animation
+// ══════════════════════════════════════════════════════════════════════════════
+
+$accent:     #e8235f;
+$accent-2:   #ff5c8a;
+$purple:     #7c3aed;
+$purple-2:   #a78bfa;
+$gold:       #f59e0b;
+$surface:    #0d1117;
+
+// ── Root ──────────────────────────────────────────────────────────────────────
+.ls-root {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: $surface;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3.5rem;
+    overflow: hidden;
+    font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+// ── Ambient background glow orbs ──────────────────────────────────────────────
+.ls-ambient {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: ls-drift 8s ease-in-out infinite alternate;
+
+    &--1 {
+        width: 420px; height: 420px;
+        background: radial-gradient(circle, rgba($accent, 0.18) 0%, transparent 70%);
+        top: -100px; left: -80px;
+        animation-delay: 0s;
+    }
+    &--2 {
+        width: 350px; height: 350px;
+        background: radial-gradient(circle, rgba($purple, 0.14) 0%, transparent 70%);
+        bottom: -80px; right: -60px;
+        animation-delay: -3s;
+    }
+    &--3 {
+        width: 280px; height: 280px;
+        background: radial-gradient(circle, rgba($gold, 0.08) 0%, transparent 70%);
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        animation-delay: -5s;
+    }
+}
+
+@keyframes ls-drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(30px, 20px) scale(1.1); }
+}
+
+// ── 3D Scene container ────────────────────────────────────────────────────────
+.ls-scene {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    transform-style: preserve-3d;
+    perspective: 600px;
+}
+
+// ── Core pulsing orb ──────────────────────────────────────────────────────────
+.ls-core {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &__inner {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, $accent, $purple);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        animation: ls-core-pulse 2.4s ease-in-out infinite;
+        box-shadow:
+            0 0 0 0 rgba($accent, 0.4),
+            0 0 40px rgba($accent, 0.3),
+            inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+
+    &__glow {
+        position: absolute;
+        inset: -20px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba($accent, 0.25) 0%, transparent 70%);
+        animation: ls-glow-pulse 2.4s ease-in-out infinite;
+    }
+}
+
+@keyframes ls-core-pulse {
+    0%, 100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba($accent,0.5), 0 0 40px rgba($accent,0.3); }
+    50%       { transform: scale(1.08); box-shadow: 0 0 0 14px rgba($accent,0), 0 0 60px rgba($accent,0.45); }
+}
+
+@keyframes ls-glow-pulse {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50%       { opacity: 1;   transform: scale(1.2); }
+}
+
+// ── Orbital rings ─────────────────────────────────────────────────────────────
+.ls-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform-style: preserve-3d;
+
+    .ls-ring__track {
+        position: relative;
+        border-radius: 50%;
+        border: 1.5px solid rgba($accent-2, 0.3);
+        transform-style: preserve-3d;
+    }
+}
+
+.ls-ring--1 {
+    transform: translate(-50%, -50%) rotateX(75deg) rotateY(0deg);
+    .ls-ring__track {
+        width: 160px; height: 160px;
+        border-color: rgba($accent, 0.4);
+        animation: ls-spin-1 3.2s linear infinite;
+    }
+}
+
+.ls-ring--2 {
+    transform: translate(-50%, -50%) rotateX(75deg) rotateY(60deg);
+    .ls-ring__track {
+        width: 150px; height: 150px;
+        border-color: rgba($purple-2, 0.4);
+        animation: ls-spin-2 2.8s linear infinite reverse;
+    }
+}
+
+.ls-ring--3 {
+    transform: translate(-50%, -50%) rotateX(75deg) rotateY(120deg);
+    .ls-ring__track {
+        width: 170px; height: 170px;
+        border-color: rgba($gold, 0.3);
+        animation: ls-spin-3 4s linear infinite;
+    }
+}
+
+@keyframes ls-spin-1 { to { transform: rotate(360deg); } }
+@keyframes ls-spin-2 { to { transform: rotate(360deg); } }
+@keyframes ls-spin-3 { to { transform: rotate(360deg); } }
+
+// ── Orbiting dots ─────────────────────────────────────────────────────────────
+.ls-dot {
+    position: absolute;
+    border-radius: 50%;
+    top: -5px; left: 50%;
+    transform: translateX(-50%);
+
+    &--1 {
+        width: 10px; height: 10px;
+        background: $accent;
+        box-shadow: 0 0 10px $accent, 0 0 20px rgba($accent, 0.6);
+    }
+    &--2 {
+        width: 8px; height: 8px;
+        background: $purple-2;
+        box-shadow: 0 0 10px $purple-2, 0 0 18px rgba($purple, 0.6);
+    }
+    &--3 {
+        width: 9px; height: 9px;
+        background: $gold;
+        box-shadow: 0 0 10px $gold, 0 0 18px rgba($gold, 0.5);
+    }
+}
+
+// ── Floating particles ────────────────────────────────────────────────────────
+.ls-particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+
+    @for $i from 1 through 8 {
+        &--#{$i} {
+            $size: 3px + math.random(4) * 1px;
+            $x: -80px + math.random(160) * 1px;
+            $y: -80px + math.random(160) * 1px;
+            $delay: math.random(4000) * 1ms;
+            $dur: 3000ms + math.random(3000) * 1ms;
+            $color: null;
+
+            @if $i % 3 == 0 {
+                $color: $accent;
+            } @else if $i % 3 == 1 {
+                $color: $purple-2;
+            } @else {
+                $color: $gold;
+            }
+
+            width: $size; height: $size;
+            left: calc(50% + #{$x});
+            top:  calc(50% + #{$y});
+            background: rgba($color, 0.6);
+            animation: ls-float-#{$i} $dur $delay ease-in-out infinite alternate;
+        }
+    }
+}
+
+// Generate float keyframes for each particle
+@for $i from 1 through 8 {
+    $tx: null;
+    $ty: null;
+
+    @if $i % 2 == 0 {
+        $tx: 12px;
+    } @else {
+        $tx: -12px;
+    }
+
+    @if $i % 3 == 0 {
+        $ty: -16px;
+    } @else {
+        $ty: 10px;
+    }
+
+    @keyframes ls-float-#{$i} {
+        from { transform: translate(0, 0) scale(1);    opacity: 0.3; }
+        to   { transform: translate($tx, $ty) scale(1.5); opacity: 0.9; }
+    }
+}
+
+// ── Text content area ─────────────────────────────────────────────────────────
+.ls-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    max-width: 420px;
+    padding: 0 1.5rem;
+}
+
+.ls-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #e8eef6 0%, $accent-2 50%, $purple-2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+    animation: ls-title-shimmer 3s ease-in-out infinite;
+    background-size: 200% 100%;
+}
+
+@keyframes ls-title-shimmer {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+// ── Step cycling text ─────────────────────────────────────────────────────────
+.ls-step {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1.2rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 99px;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+
+    &--in  { opacity: 1;   transform: translateY(0); }
+    &--out { opacity: 0;   transform: translateY(6px); }
+
+    &__icon {
+        font-size: 1rem;
+        line-height: 1;
+    }
+
+    &__text {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #a8b5c8;
+        white-space: nowrap;
+    }
+}
+
+// ── Progress bar ──────────────────────────────────────────────────────────────
+.ls-progress {
+    width: 280px;
+    height: 3px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.ls-progress__bar {
+    height: 100%;
+    width: 40%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, $accent, $purple-2, $gold, $accent);
+    background-size: 300% 100%;
+    animation: ls-bar-slide 1.8s ease-in-out infinite;
+}
+
+@keyframes ls-bar-slide {
+    0%   { transform: translateX(-100%); opacity: 0.8; }
+    50%  { opacity: 1; }
+    100% { transform: translateX(350%); opacity: 0.8; }
+}
+
+// ── Hint text ─────────────────────────────────────────────────────────────────
+.ls-hint {
+    font-size: 0.72rem;
+    color: #3a4a5a;
+    letter-spacing: 0.04em;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    &::before {
+        content: '';
+        display: inline-block;
+        width: 5px; height: 5px;
+        border-radius: 50%;
+        background: #2ea96b;
+        box-shadow: 0 0 6px rgba(46, 169, 107, 0.7);
+        animation: ls-status-blink 1.4s ease-in-out infinite;
+    }
+}
+
+@keyframes ls-status-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+}
